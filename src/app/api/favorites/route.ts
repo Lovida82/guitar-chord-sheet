@@ -73,7 +73,7 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
     // 악보 존재 확인
     const adminSupabase = createSupabaseAdminClient();
     const { data: sheet } = await adminSupabase
-      .from('sheets')
+      .from('guitar_sheets')
       .select('id')
       .eq('id', sheetId)
       .single();
@@ -88,7 +88,7 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
 
     // 즐겨찾기 추가
     const { data: favorite, error } = await adminSupabase
-      .from('favorites')
+      .from('guitar_favorites')
       .insert({ user_id: user.id, sheet_id: sheetId })
       .select()
       .single();
@@ -153,8 +153,8 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
 
     // 즐겨찾기 + 악보 데이터 JOIN 조회
     const { data, error, count } = await adminSupabase
-      .from('favorites')
-      .select('sheet_id, created_at, sheets(*)', { count: 'exact' })
+      .from('guitar_favorites')
+      .select('sheet_id, created_at, guitar_sheets(*)', { count: 'exact' })
       .eq('user_id', user.id)
       .order('created_at', { ascending: false })
       .range(offset, offset + limit - 1);
@@ -165,7 +165,7 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
 
     const sheets = (data ?? [])
       .map((fav) => {
-        const sheet = (fav as { sheet_id: string; created_at: string; sheets: unknown }).sheets;
+        const sheet = (fav as { sheet_id: string; created_at: string; guitar_sheets: unknown }).guitar_sheets;
         if (!sheet || typeof sheet !== 'object') return null;
         return rowToSheetSummary(sheet as Parameters<typeof rowToSheetSummary>[0], true);
       })

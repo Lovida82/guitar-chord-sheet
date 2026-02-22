@@ -5,7 +5,7 @@
  * 흐름:
  * 1. 오디오 파일 유효성 검사 (형식, 크기)
  * 2. Supabase Storage `audio-uploads` 버킷에 업로드
- * 3. `audio_jobs` 테이블에 작업 레코드 생성
+ * 3. `guitar_audio_jobs` 테이블에 작업 레코드 생성
  * 4. 작업 ID와 status: 'pending' 반환
  * 5. 백그라운드에서 변환 처리 (Edge Function or 외부 서비스)
  */
@@ -77,7 +77,7 @@ async function hasActiveJob(userId: string | null): Promise<boolean> {
 
   const supabase = createSupabaseAdminClient();
   const { count } = await supabase
-    .from('audio_jobs')
+    .from('guitar_audio_jobs')
     .select('*', { count: 'exact', head: true })
     .eq('user_id', userId)
     .in('status', ['pending', 'processing']);
@@ -126,7 +126,7 @@ async function createAudioJob(
   const supabase = createSupabaseAdminClient();
 
   const { data, error } = await supabase
-    .from('audio_jobs')
+    .from('guitar_audio_jobs')
     .insert({
       user_id: userId,
       status: 'pending',
@@ -266,7 +266,7 @@ export async function PATCH(request: NextRequest): Promise<NextResponse> {
 
     const supabase = createSupabaseAdminClient();
     await supabase
-      .from('audio_jobs')
+      .from('guitar_audio_jobs')
       .update({
         status: body.status,
         midi_url: body.midiUrl ?? null,

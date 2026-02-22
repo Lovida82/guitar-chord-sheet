@@ -3,7 +3,7 @@
  * 일본어 가사 → 한국어 발음 변환 엔드포인트
  *
  * - kuroshiro + kuromoji 기반 서버 사이드 형태소 분석
- * - 변환 결과 Supabase `lyrics_cache` 테이블에 캐싱
+ * - 변환 결과 Supabase `guitar_lyrics_cache` 테이블에 캐싱
  * - sheetId 있으면 캐시 우선 조회
  */
 
@@ -28,7 +28,7 @@ async function checkCache(sheetId: string): Promise<LyricsConvertResult | null> 
   try {
     const supabase = createSupabaseAdminClient();
     const { data, error } = await supabase
-      .from('lyrics_cache')
+      .from('guitar_lyrics_cache')
       .select('converted')
       .eq('sheet_id', sheetId)
       .eq('language_from', 'ja')
@@ -55,7 +55,7 @@ async function saveToCache(
     const expiresAt = new Date();
     expiresAt.setDate(expiresAt.getDate() + 30);
 
-    await supabase.from('lyrics_cache').upsert(
+    await supabase.from('guitar_lyrics_cache').upsert(
       {
         sheet_id: sheetId,
         original: originalLyrics.join('\n'),

@@ -45,7 +45,7 @@ export async function DELETE(
     // 즐겨찾기 삭제
     const adminSupabase = createSupabaseAdminClient();
     const { error, count } = await adminSupabase
-      .from('favorites')
+      .from('guitar_favorites')
       .delete({ count: 'exact' })
       .eq('user_id', user.id)
       .eq('sheet_id', sheetId);

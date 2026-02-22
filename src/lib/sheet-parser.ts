@@ -315,7 +315,7 @@ export function createSheetInsert(params: {
     source: params.source,
     source_url: params.sourceUrl ?? null,
     key: params.key ?? null,
-    bpm: params.bpm ?? null,
+    bpm: params.bpm != null ? Math.round(params.bpm) : null,
     time_signature: params.timeSignature ?? '4/4',
     difficulty: params.difficulty ?? 'intermediate',
     instrument: params.instrument ?? 'guitar',

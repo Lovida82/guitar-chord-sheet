@@ -2,7 +2,7 @@
  * GET /api/sheets/[id]
  * 악보 상세 조회 엔드포인트
  *
- * - Supabase `sheets` 테이블에서 ID로 조회
+ * - Supabase `guitar_sheets` 테이블에서 ID로 조회
  * - 조회 시 play_count 증가
  * - 코드 핑거링 데이터 포함
  */
@@ -49,7 +49,7 @@ export async function GET(
 
     // 3. DB 조회
     const { data: sheet, error } = await supabase
-      .from('sheets')
+      .from('guitar_sheets')
       .select('*')
       .eq('id', id)
       .single();
@@ -64,7 +64,7 @@ export async function GET(
 
     // 4. play_count 증가 (fire-and-forget)
     supabase
-      .from('sheets')
+      .from('guitar_sheets')
       .update({ play_count: sheet.play_count + 1 })
       .eq('id', id)
       .then(() => {})

@@ -19,7 +19,7 @@ const CONVERTED_MIDI_BUCKET = process.env.CONVERTED_MIDI_BUCKET ?? 'converted-mi
 async function getMidiUrlFromSheet(id: string): Promise<string | null> {
   const supabase = createSupabaseAdminClient();
   const { data } = await supabase
-    .from('sheets')
+    .from('guitar_sheets')
     .select('midi_url, title')
     .eq('id', id)
     .single();
@@ -30,7 +30,7 @@ async function getMidiUrlFromSheet(id: string): Promise<string | null> {
 async function getMidiUrlFromJob(id: string): Promise<string | null> {
   const supabase = createSupabaseAdminClient();
   const { data } = await supabase
-    .from('audio_jobs')
+    .from('guitar_audio_jobs')
     .select('midi_url, status')
     .eq('id', id)
     .single();
@@ -80,11 +80,11 @@ export async function GET(
       return NextResponse.json(errorResponse, { status: 400 });
     }
 
-    // 1. sheets 테이블에서 MIDI URL 조회
+    // 1. guitar_sheets 테이블에서 MIDI URL 조회
     let midiUrl = await getMidiUrlFromSheet(id);
     let isConverted = false;
 
-    // 2. sheets에 없으면 audio_jobs 테이블 조회
+    // 2. guitar_sheets에 없으면 guitar_audio_jobs 테이블 조회
     if (!midiUrl) {
       midiUrl = await getMidiUrlFromJob(id);
       isConverted = true;

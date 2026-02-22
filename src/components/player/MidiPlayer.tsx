@@ -35,6 +35,7 @@ export default function MidiPlayer({
     formattedCurrentTime,
     formattedDuration,
     progress,
+    isSynthMode,
     play,
     pause,
     stop,
@@ -69,25 +70,6 @@ export default function MidiPlayer({
 
   const isPlaying = playbackState === 'playing';
   const isLoading = playbackState === 'loading';
-
-  // MIDI 없음 상태
-  if (!midiUrl) {
-    return (
-      <div className="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 z-50 md:mb-0 mb-16">
-        <div className="max-w-7xl mx-auto px-4 h-14 flex items-center justify-between gap-4">
-          <p className="text-sm text-gray-500">
-            이 곡에 연동된 MIDI 파일이 없습니다.
-          </p>
-          <Link
-            href="/convert"
-            className="flex-shrink-0 text-sm text-primary-500 hover:text-primary-600 font-medium underline"
-          >
-            오디오 파일로 MIDI 변환하기 →
-          </Link>
-        </div>
-      </div>
-    );
-  }
 
   return (
     <div
@@ -287,6 +269,19 @@ export default function MidiPlayer({
                 </button>
               ))}
             </div>
+          </div>
+        )}
+
+        {/* 합성 모드 안내 */}
+        {isSynthMode && playbackState !== 'error' && (
+          <div className="flex items-center justify-between pb-1">
+            <p className="text-xs text-gray-400">♪ 코드 미리듣기 모드 (MIDI 파일 없음)</p>
+            <Link
+              href="/convert"
+              className="text-xs text-primary-500 hover:text-primary-600 font-medium"
+            >
+              MIDI로 변환 →
+            </Link>
           </div>
         )}
 

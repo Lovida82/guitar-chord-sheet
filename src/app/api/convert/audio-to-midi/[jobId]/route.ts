@@ -28,7 +28,7 @@ export async function GET(
 
     const supabase = createSupabaseAdminClient();
     const { data: job, error } = await supabase
-      .from('audio_jobs')
+      .from('guitar_audio_jobs')
       .select('id, status, midi_url, error_message, created_at, updated_at')
       .eq('id', jobId)
       .single();

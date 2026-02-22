@@ -131,27 +131,27 @@ export interface AudioJobRow {
 export interface Database {
   public: {
     Tables: {
-      sheets: {
+      guitar_sheets: {
         Row: SheetRow;
         Insert: Omit<SheetRow, 'id' | 'cached_at' | 'play_count' | 'created_at' | 'updated_at'>;
         Update: Partial<Omit<SheetRow, 'id' | 'created_at'>>;
       };
-      lyrics_cache: {
+      guitar_lyrics_cache: {
         Row: LyricsCacheRow;
         Insert: Omit<LyricsCacheRow, 'id' | 'created_at'>;
         Update: Partial<Omit<LyricsCacheRow, 'id' | 'created_at'>>;
       };
-      profiles: {
+      guitar_profiles: {
         Row: ProfileRow;
         Insert: Omit<ProfileRow, 'created_at' | 'updated_at'>;
         Update: Partial<Omit<ProfileRow, 'id' | 'created_at'>>;
       };
-      favorites: {
+      guitar_favorites: {
         Row: FavoriteRow;
         Insert: Omit<FavoriteRow, 'id' | 'created_at'>;
         Update: never;
       };
-      audio_jobs: {
+      guitar_audio_jobs: {
         Row: AudioJobRow;
         Insert: Omit<AudioJobRow, 'id' | 'created_at' | 'updated_at'>;
         Update: Partial<Omit<AudioJobRow, 'id' | 'created_at'>>;
